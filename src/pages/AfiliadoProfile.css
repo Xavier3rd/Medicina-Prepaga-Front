@@ -1,0 +1,274 @@
+/* AfiliadoProfile.css */
+
+.afiliado-form {
+  background: #e9f0fa;
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* dos columnas */
+  gap: 1.2rem 2rem;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Cada campo: label arriba, valor abajo */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.form-row > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.form-row-double {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  width: 100%;
+}
+
+.form-row-double-item-left{
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+.form-row-double-item-right{
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.form-row label,.form-row-double-item-left label, .form-row-double-item-right label {
+  font-size: 0.85rem;
+  color: #34495e;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+/* Estilos para spans de datos: solo spans DIRECTOS dentro de form-row/columnas y NO .btn-text */
+.form-row > span:not(.btn-text),
+.form-row-double-item-left > span:not(.btn-text),
+.form-row-double-item-right > span:not(.btn-text) {
+  background: #fff;
+  border: 1px solid #ccd6e0;
+  background-color: #f4f4f4;
+  border-radius: 8px;
+  padding: 0.25rem 1rem;
+  margin: 0.25rem;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  font-weight: 500;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+}
+
+/* Reset específico: garantizar que los spans usados por los botones mantengan apariencia de botón */
+.form-row .btn-text,
+.form-row button .btn-text {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  color: inherit !important;
+}
+
+/* Excluir específicamente spans que están dentro de .contactos-editables */
+.form-row .contactos-editables span,
+.form-row-double-item-left .contactos-editables span,
+.form-row-double-item-right .contactos-editables span {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: auto !important;
+  display: inline !important;
+  color: #fff;
+}
+
+/* Fila especial para fecha de baja */
+.form-row:last-child {
+  grid-column: span 1; /* ocupa todo el ancho */
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.form-row:last-child label {
+  margin-bottom: 0; /* ya no se necesita */
+  min-width: 120px;
+}
+
+.form-row:last-child span {
+  flex: 1;
+}
+
+/* Responsive: tablets */
+@media (max-width: 1024px) {
+  .afiliado-form {
+    padding: 1.2rem;
+    gap: 1rem 1.5rem;
+  }
+
+  .form-row-double {
+    gap: 0.8rem;
+  }
+  
+}
+
+/* Responsive: en mobile pasa a 1 columna */
+@media (max-width: 768px) {
+  .afiliado-form {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 0.8rem;
+  }
+
+  .form-row-double {
+    flex-direction: column;
+    gap: 0.8rem;
+      display: grid !important;
+
+  }
+
+  .form-row-double-item-left,
+  .form-row-double-item-right {
+    width: 100% !important;
+    flex: none !important;
+    margin-right: 0 !important;
+  }
+
+  /* Asegurar que los inputs dentro también ocupen 100% */
+  .form-row-double-item-left .input-wrapper,
+  .form-row-double-item-right .input-wrapper,
+  .form-row-double-item-left .select-wrapper,
+  .form-row-double-item-right .select-wrapper {
+    width: 100% !important;
+  }
+
+  .form-row:last-child {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-row:last-child span {
+    width: 100%;
+  }
+
+  .form-row:last-child label {
+    min-width: auto;
+  }
+
+  /* Contenedores de direcciones y situaciones terapéuticas */
+  .form-row > div[style*="display: flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* Botones de eliminar en móviles */
+  .form-row button[title*="Eliminar"] {
+    align-self: flex-end;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Responsive: móviles pequeños */
+@media (max-width: 480px) {
+  .afiliado-form {
+    padding: 0.8rem;
+    gap: 0.6rem;
+  }
+
+  .form-row label,
+  .form-row-double-item-left label,
+  .form-row-double-item-right label {
+    font-size: 0.8rem;
+  }
+
+  .form-row > span:not(.btn-text),
+  .form-row-double-item-left > span:not(.btn-text),
+  .form-row-double-item-right > span:not(.btn-text) {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+    min-height: 38px;
+  }
+
+  .form-row-double {
+      display: grid !important;
+    gap: 0.6rem;
+  }
+
+  /* Ajustar botones de agregar */
+  .form-row button[style*="textAlign"] {
+    font-size: 0.85rem;
+  }
+}
+
+/* Skeleton loading */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f3f7;
+  border-radius: 8px;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150px;
+  width: 150px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation: shine 1.5s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -150px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Aplicar a los spans mientras no haya datos */
+.form-row span.loading {
+  background-color: #f0f3f7;
+  color: transparent;
+}
+
+/* Estilos para campos con ícono de solo lectura */
+.field-with-icon {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.field-with-icon span {
+  flex: 1;
+  padding-right: 2.5rem !important; /* Espacio para el ícono */
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+
+}
+
+.field-readonly-icon {
+  position: absolute;
+  right: 0.75rem;
+  color: #6c757d;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Asegurar que los campos no editables tengan el fondo correcto */
+.no-editable .field-with-icon span {
+  background-color: #f8f9fa !important;
+  border-color: #e9ecef !important;
+  color: #6c757d !important;
+}
+

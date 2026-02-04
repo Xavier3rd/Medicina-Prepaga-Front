@@ -1,0 +1,166 @@
+/* Header Estilos - Estilos genéricos para headers de secciones */
+
+/* Contenedor principal del header */
+.seccion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 20px 25px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #251f74;
+}
+
+/* Título del header */
+.seccion-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #424242;
+    font-weight: 600;
+}
+
+/* Contenedor para título con estado */
+.titulo-con-estado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Badge para modo edición */
+.badge-modo-edicion {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+    animation: pulse-edit 2s infinite;
+}
+
+@keyframes pulse-edit {
+    0% { box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3); }
+    50% { box-shadow: 0 4px 15px rgba(255, 152, 0, 0.5); }
+    100% { box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3); }
+}
+
+/* Subtítulo del header */
+.seccion-header .subtitle {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    color: #8182c7;
+    font-weight: 400;
+}
+
+/* Contenedor de botones */
+.seccion-header-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .seccion-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .seccion-header-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .seccion-header {
+        padding: 15px 20px;
+    }
+    
+    .seccion-header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .seccion-header-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .seccion-header-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Variaciones del header */
+.seccion-header.simple {
+    padding: 15px 20px;
+    border-left: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.seccion-header.destacado {
+    border-left-width: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Tag pequeño junto al título (ej. INTEGRANTE) */
+.type-tag {
+    display: inline-block;
+    margin-left: 10px;
+    background: #eef2ff;
+    color: #3b3db8;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Badge de estado ubicado antes de los botones */
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 8px;
+}
+.status-badge.status-activo {
+    background: #e6f7ee;
+    color: #1b7a3a;
+    border: 1px solid #b7e5c1;
+}
+.status-badge.status-inactivo {
+    background: #fff1f0;
+    color: #a61b1b;
+    border: 1px solid #f5c2c2;
+}
+
+/* Estilos para el estado-badge en SubHeader */
+.estado-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 8px;
+    border: 2px solid transparent;
+}
+
+.estado-badge.activo {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.estado-badge.inactivo {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
